@@ -2,10 +2,12 @@ package com.example.ucppam2.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Palet Ucp pam 2: indigo, koral, teal, dan latar lavender lembut
+val Indigo = Color(0xFF3B3A9E)
+val IndigoGelap = Color(0xFF24236B)
+val IndigoMuda = Color(0xFFE4E3FF)
+val KoralMuda = Color(0xFFFFE3DC)
+val Koral = Color(0xFFC8402A)
+val Teal = Color(0xFF0F766E)
+val Lavender = Color(0xFFF5F4FB)
+val TeksGelap = Color(0xFF1A1A2E)
