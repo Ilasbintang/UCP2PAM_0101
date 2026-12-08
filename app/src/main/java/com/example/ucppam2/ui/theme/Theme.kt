@@ -1,58 +1,78 @@
 package com.example.ucppam2.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val LightColors = lightColorScheme(
+    primary = Indigo,
+    onPrimary = Color.White,
+    primaryContainer = IndigoMuda,
+    onPrimaryContainer = Color(0xFF12114A),
+    secondary = Koral,
+    onSecondary = Color.White,
+    secondaryContainer = KoralMuda,
+    onSecondaryContainer = Color(0xFF5A1405),
+    tertiary = Teal,
+    background = Lavender,
+    onBackground = TeksGelap,
+    surface = Color.White,
+    onSurface = TeksGelap,
+    surfaceVariant = Color(0xFFE8E7F3),
+    onSurfaceVariant = Color(0xFF5B5A70),
+    outline = Color(0xFFB4B3C9),
+    outlineVariant = Color(0xFFDAD9EA),
+    error = Color(0xFFB3261E),
+    onError = Color.White,
+    errorContainer = Color(0xFFFBE0DD),
+    onErrorContainer = Color(0xFF410E0B)
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+private val DarkColors = darkColorScheme(
+    primary = Color(0xFFC0BFFF),
+    onPrimary = Color(0xFF1E1D6B),
+    primaryContainer = Color(0xFF34338A),
+    onPrimaryContainer = IndigoMuda,
+    secondary = Color(0xFFFFB4A4),
+    onSecondary = Color(0xFF561100),
+    secondaryContainer = Color(0xFF7A2410),
+    onSecondaryContainer = KoralMuda,
+    tertiary = Color(0xFF6FD6CB),
+    background = Color(0xFF12121E),
+    onBackground = Color(0xFFE6E5F2),
+    surface = Color(0xFF1B1B2B),
+    onSurface = Color(0xFFE6E5F2),
+    surfaceVariant = Color(0xFF2B2B3F),
+    onSurfaceVariant = Color(0xFFC5C4D8),
+    outline = Color(0xFF918FA8),
+    outlineVariant = Color(0xFF3A3A52),
+    error = Color(0xFFF2B8B5),
+    onError = Color(0xFF601410),
+    errorContainer = Color(0xFF601410),
+    onErrorContainer = Color(0xFFF9DEDC)
+)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val UcpPam2Shapes = Shapes(
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(20.dp)
 )
 
 @Composable
 fun UcpPam2Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
+        colorScheme = if (darkTheme) DarkColors else LightColors,
+        typography = UcpPam2Typography,
+        shapes = UcpPam2Shapes,
         content = content
     )
 }
