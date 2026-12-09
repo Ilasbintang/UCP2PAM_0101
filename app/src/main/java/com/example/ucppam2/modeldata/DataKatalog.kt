@@ -2,10 +2,10 @@ package com.example.ucppam2.modeldata
 
 data class DataKatalog(
     val id: Int? = null,
-    val nama: String,
-    val jenis: String,
-    val harga: Int,
-    val deskripsi: String
+    val nama: String = "",
+    val jenis: String = "",
+    val harga: Int = 0,
+    val deskripsi: String = ""
 )
 
 data class LoginRequest(val email: String, val password: String)

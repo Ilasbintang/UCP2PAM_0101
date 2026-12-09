@@ -16,7 +16,7 @@ interface ContainerApp {
 
 class DefaultContainerApp(context: Context) : ContainerApp {
     // Emulator: 10.0.2.2 | HP fisik: IP laptop. Ganti PORT sesuai backend.
-    private val baseUrl = "http://10.0.2.2:3000/"
+    private val baseUrl = "http://192.168.1.18:3000/"
 
     override val tokenManager = TokenManager(context)
 
